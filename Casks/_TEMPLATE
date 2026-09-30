@@ -9,17 +9,13 @@ cask "CHANGEME" do
 
   app "AppName.app"
 
-  postflight do
-    @cask.artifacts.each do |artifact|
-      target = artifact.respond_to?(:target) ? artifact.target : nil
-      next unless target&.to_s&.end_with?(".app")
-
-      system_command "/usr/bin/xattr",
-                     args: ["-dr", "com.apple.quarantine", target.to_s],
-                     sudo: false
-    rescue
-      nil
-    end
+  postflight_steps do
+    run "echo", args: ["Releasing #{token} from quarantine"], print_stdout: true
+    run "/usr/bin/xattr", args: [
+      "-dr",
+      "com.apple.quarantine",
+      "{{appdir}}/APP.app",
+    ]
   end
 
   caveats do

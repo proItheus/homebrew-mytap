@@ -7,17 +7,13 @@ module Homebrew
   module Cmd
     class StripQuarantine < AbstractCommand
       BOILERPLATE = <<~'RUBY'
-        postflight do
-          @cask.artifacts.each do |artifact|
-            target = artifact.respond_to?(:target) ? artifact.target : nil
-            next unless target&.to_s&.end_with?(".app")
-
-            system_command "/usr/bin/xattr",
-                           args: ["-dr", "com.apple.quarantine", target.to_s],
-                           sudo: false
-          rescue
-            nil
-          end
+        postflight_steps do
+          run "echo", args: ["Releasing #{token} from quarantine"], print_stdout: true
+          run "/usr/bin/xattr", args: [
+            "-dr",
+            "com.apple.quarantine",
+            "{{appdir}}/APP.app",
+          ]
         end
 
         caveats do
@@ -36,7 +32,7 @@ module Homebrew
       cmd_args do
         description <<~EOS
           Ensure all casks in the proitheus/mytap tap have quarantine-stripping
-          postflight and caveats blocks.
+          postflight_steps and caveats blocks.
 
           With no argument, scans all casks in the tap.
           With a cask name argument, targets only that cask.
@@ -75,6 +71,8 @@ module Homebrew
 
       def apply_to(filepath, token, quiet: true)
         content = File.read(filepath)
+        app = app_from(content, token)
+
         if content.include?("com.apple.quarantine")
           puts "==> #{token} already has quarantine handling" unless quiet
           return 0
@@ -83,6 +81,7 @@ module Homebrew
         indent = detect_indent(content)
         boilerplate = BOILERPLATE
                       .sub("\#{token}", token)
+                      .sub("APP.app", app)
                       .gsub(/^/, indent)
                       .gsub(/[[:blank:]]+\n/, "\n")
 
@@ -92,10 +91,20 @@ module Homebrew
         1
       end
 
+      def app_from(content, token)
+        match = content.match(/^[ \t]*app(?:[ \t]+(['"])(.*?)\1)?(?:[ \t]*,[^\n]*)?(?:[ \t]+#.*)?[ \t]*$/)
+        odie "Cask #{token} is missing an app stanza" unless match
+
+        app = match[2]
+        odie "Cask #{token} has an empty app stanza" if app.blank?
+
+        app
+      end
+
       def detect_indent(content)
         content.scan(/^  (?:version|sha256|url|name|desc|homepage|app|suite|pkg|binary|zap|depends_on)\b/)
                .first
-               &.then { |m| m[/(\s*)/] } || "  "
+               &.then { |m| m[/([[:blank:]]*)/] } || "  "
       end
     end
   end
