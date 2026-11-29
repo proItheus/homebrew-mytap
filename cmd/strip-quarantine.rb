@@ -18,13 +18,14 @@ module Homebrew
 
         caveats do
           source = @cask.tap&.path&.join("Casks", "#{token}.rb")
+          source ||= "the tap's Casks/#{token}.rb"
           <<~EOS
             This cask strips the macOS quarantine attribute from the
             installed app, bypassing Gatekeeper. This poses a security
             risk — it should only be used if you trust the maintainer
             of the proitheus/mytap tap or have personally reviewed the
             cask source at:
-              #{source || "the tap's Casks/#{token}.rb"}
+              #{source}
           EOS
         end
       RUBY
@@ -71,14 +72,19 @@ module Homebrew
 
       def apply_to(filepath, token, quiet: true)
         content = File.read(filepath)
-        app = app_from(content, token)
+        match = content.match(/^[ \t]*app(?:[ \t]+(['"])(.*?)\1)?(?:[ \t]*,[^\n]*)?(?:[ \t]+#.*)?[ \t]*$/)
+        odie "Cask #{token} is missing an app stanza" unless match
+
+        app = match[2]
+        odie "Cask #{token} has an empty app stanza" if app.blank?
 
         if content.include?("com.apple.quarantine")
           puts "==> #{token} already has quarantine handling" unless quiet
           return 0
         end
 
-        indent = detect_indent(content)
+        indent = content.scan(/^  (?:version|sha256|url|name|desc|homepage|app|suite|pkg|binary|zap|depends_on)\b/)
+                        .first&.then { |m| m[/([[:blank:]]*)/] } || "  "
         boilerplate = BOILERPLATE
                       .sub("\#{token}", token)
                       .sub("APP.app", app)
@@ -89,22 +95,6 @@ module Homebrew
         File.write(filepath, content)
         puts "==> Injected quarantine-stripping into #{token}"
         1
-      end
-
-      def app_from(content, token)
-        match = content.match(/^[ \t]*app(?:[ \t]+(['"])(.*?)\1)?(?:[ \t]*,[^\n]*)?(?:[ \t]+#.*)?[ \t]*$/)
-        odie "Cask #{token} is missing an app stanza" unless match
-
-        app = match[2]
-        odie "Cask #{token} has an empty app stanza" if app.blank?
-
-        app
-      end
-
-      def detect_indent(content)
-        content.scan(/^  (?:version|sha256|url|name|desc|homepage|app|suite|pkg|binary|zap|depends_on)\b/)
-               .first
-               &.then { |m| m[/([[:blank:]]*)/] } || "  "
       end
     end
   end
