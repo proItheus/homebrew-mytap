@@ -20,17 +20,13 @@ cask "piliplus" do
 
   app "PiliPlus.app"
 
-  postflight do
-    @cask.artifacts.each do |artifact|
-      target = artifact.respond_to?(:target) ? artifact.target : nil
-      next unless target&.to_s&.end_with?(".app")
-
-      system_command "/usr/bin/xattr",
-                     args: ["-dr", "com.apple.quarantine", target.to_s],
-                     sudo: false
-    rescue
-      nil
-    end
+  postflight_steps do
+    run "echo", args: ["Releasing PiliPlus from quarantine"], print_stdout: true
+    run "/usr/bin/xattr", args: [
+      "-dr",
+      "com.apple.quarantine",
+      "{{appdir}}/PiliPlus.app",
+    ], must_succeed: false
   end
 
   zap trash: [
@@ -42,14 +38,15 @@ cask "piliplus" do
   ]
 
   caveats do
-    source = @cask.tap&.path&.join("Casks", "piliplus.rb")
+    source = @cask.tap&.path&.join("Casks", "#{token}.rb")
+    source ||= "the tap's Casks/#{token}.rb"
     <<~EOS
       This cask strips the macOS quarantine attribute from the
       installed app, bypassing Gatekeeper. This poses a security
       risk — it should only be used if you trust the maintainer
       of the proitheus/mytap tap or have personally reviewed the
       cask source at:
-        #{source || "the tap's Casks/#{token}.rb"}
+        #{source}
     EOS
   end
 end
