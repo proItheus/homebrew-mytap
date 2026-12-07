@@ -13,7 +13,7 @@ module Homebrew
             "-dr",
             "com.apple.quarantine",
             "{{appdir}}/APP.app",
-          ]
+          ], must_succeed: false # broken symlinks e.g. in app folder is non-fatal
         end
 
         caveats do
