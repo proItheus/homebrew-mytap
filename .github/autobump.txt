@@ -1,3 +1,9 @@
 piliplus
 metalduck
-mangayomi
+fcast-receiver
+joymapkit
+karaoke-mugen
+linguagacha
+openchromecast
+ryubing
+shiru
