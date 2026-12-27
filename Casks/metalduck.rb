@@ -2,7 +2,7 @@ cask "metalduck" do
   version "0.1.1"
   sha256 "0b282ddb9042c8a983e3137c81346da2497ee95760e48c0494f717294dfe1d16"
 
-  url "https://github.com/Nycolazs/MetalDuck/releases/download/v#{version}/MetalDuck-macos-arm64.dmg"
+  url "https://github.com/Nycolazs/MetalDuck/releases/download/v#{version}/MetalDuck-#{version}.dmg"
   name "Metalduck"
   desc "Experimental real-time scaler inspired by Lossless Scaling, using metal"
   homepage "https://github.com/Nycolazs/MetalDuck"
