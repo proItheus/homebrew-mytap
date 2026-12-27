@@ -1,6 +1,6 @@
 cask "metalduck" do
-  version "0.1.1"
-  sha256 "0b282ddb9042c8a983e3137c81346da2497ee95760e48c0494f717294dfe1d16"
+  version "1.3.3"
+  sha256 "ede9347ace5f7d7baf35cd9ff071a2bda6450f039d5406ccb89eac5ed05bdb55"
 
   url "https://github.com/Nycolazs/MetalDuck/releases/download/v#{version}/MetalDuck-#{version}.dmg"
   name "Metalduck"
