@@ -1,6 +1,6 @@
 cask "shiru" do
-  version "6.10.1"
-  sha256 "a083c9ceb9a840aacd75fcb9cb03851aa6f11469860b851029747c8f880c421d"
+  version "6.11.0"
+  sha256 "8bcd75682643b4d74f0bd4d4c0120dae578572d2fef742a8693d22807732ce09"
 
   url "https://github.com/RockinChaos/Shiru/releases/download/v#{version}/mac-Shiru-v#{version}.dmg"
   name "shiru"
