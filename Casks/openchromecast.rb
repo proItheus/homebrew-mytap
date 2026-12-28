@@ -1,13 +1,13 @@
 cask "openchromecast" do
-  version "1.0.4"
-  sha256 "c5dd49a3530eb919930aa198b8e5f10390c28ef748c07955fcc7d97b8ad087bb"
+  version "1.3.0"
+  sha256 "450be0a2f674a85aa4e801319936149c3b6574b10c05f81bf4f569ec18363b33"
 
   url "https://github.com/yukarikaname/openchromecast/releases/download/v#{version}/openchromecast-macos-arm64.app.zip"
   name "openchromecast"
   desc "Chromecast receiver emulator in rust"
   homepage "https://github.com/yukarikaname/openchromecast"
 
-  depends_on :macos
+  depends_on macos: :monterey
 
   app "OpenChromecast.app"
 
