@@ -1,6 +1,6 @@
 cask "openchromecast" do
-  version "1.3.0"
-  sha256 "450be0a2f674a85aa4e801319936149c3b6574b10c05f81bf4f569ec18363b33"
+  version "1.3.1"
+  sha256 "0104000603366e2bda531a0894c36e2e64ce247a3810370f7f13843633ff520b"
 
   url "https://github.com/yukarikaname/openchromecast/releases/download/v#{version}/openchromecast-macos-arm64.app.zip"
   name "openchromecast"
