@@ -1,6 +1,6 @@
 cask "karaoke-mugen" do
-  version "9.0.52"
-  sha256 "aabafab9710e1a41aab788056890f220eb2a3166ae432e9a25527e80f2f67da1"
+  version "10.0.13"
+  sha256 "83c8748c5029994d08ae2c8e8b5a3314130922b41401ad057596ba3820e68d78"
 
   url "https://mugen.karaokes.moe/downloads/Karaoke%20Mugen-#{version}-mac-arm64.dmg"
   name "karaoke_mugen"
@@ -11,7 +11,7 @@ cask "karaoke-mugen" do
     url "https://gitlab.com/karaokemugen/code/karaokemugen-app.git"
   end
 
-  depends_on :macos
+  depends_on macos: :ventura
 
   app "Karaoke Mugen.app"
 
