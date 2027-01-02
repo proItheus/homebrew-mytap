@@ -1,8 +1,8 @@
 # Documentation: https://docs.brew.sh/Cask-Cookbook
 # PLEASE REMOVE ALL GENERATED COMMENTS BEFORE SUBMITTING YOUR PULL REQUEST!
 cask "linguagacha" do
-  version "0.156.0"
-  sha256 "ea67ad9be412b335faeb51cbbb1e2968bc3b11bc0211547a16fbb3323b793992"
+  version "0.157.0"
+  sha256 "0e2cd21107c09725362b4bb7b5f0b40cea7ed6262a7d46a6c04894b2c27b5ec0"
 
   url "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v#{version}/LinguaGacha_v#{version}_macOS_arm64.dmg"
   name "LinguaGacha"
